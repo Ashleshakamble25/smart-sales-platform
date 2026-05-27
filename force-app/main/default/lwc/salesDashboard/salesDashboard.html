@@ -1,0 +1,232 @@
+<template>
+    <lightning-card title="Smart Sales Dashboard">
+
+        <div class="container">
+
+            <div class="card">
+                <h2>Hot Leads</h2>
+                <p>{hotLeads}</p>
+            </div>
+
+            <div class="card">
+                <h2>Open Opportunities</h2>
+                <p>{openOpportunities}</p>
+            </div>
+
+            <div class="card">
+                <h2>Pipeline Revenue</h2>
+                <p>₹ {pipelineRevenue}</p>
+            </div>
+
+            <div class="card">
+                <h2>Risky Deals</h2>
+                <p>{riskyDeals}</p>
+            </div>
+
+            <div class="card">
+    <h2>Total Opportunities</h2>
+    <p>{totalOpportunities}</p>
+</div>
+
+<div class="card">
+    <h2>Won Deals</h2>
+    <p>{wonDeals}</p>
+</div>
+
+        </div>
+        <div class="table-section">
+
+    <h2>Recent Hot Leads</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Company</th>
+                <th>Status</th>
+            </tr>
+        </thead>
+
+        <tbody>
+            <template for:each={recentHotLeads} for:item="lead">
+
+                <tr key={lead.Id}>
+                   <td>
+    <a
+        href="javascript:void(0)"
+        data-id={lead.Id}
+        onclick={navigateToLead}
+    >
+        {lead.Name}
+    </a>
+</td>
+                    <td>{lead.Company}</td>
+                    <td>{lead.Status}</td>
+                </tr>
+
+            </template>
+        </tbody>
+    </table>
+
+</div>
+<div class="table-section">
+
+    <h2>Risky Opportunities</h2>
+
+    <table>
+        <thead>
+            <tr>
+                <th>Name</th>
+                <th>Amount</th>
+                <th>Stage</th>
+                <th>Owner</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            <template for:each={riskyOpportunities} for:item="opp">
+
+                <tr key={opp.Id}>
+                    <td>
+    <a
+        href="javascript:void(0)"
+        data-id={opp.Id}
+        onclick={navigateToOpportunity}
+    >
+        {opp.Name}
+    </a>
+</td>
+                    <td>₹ {opp.Amount}</td>
+                    <td>{opp.StageName}</td>
+                    <td>{opp.Owner.Name}</td>
+                </tr>
+
+            </template>
+
+        </tbody>
+    </table>
+
+</div>
+
+<div class="kanban-container">
+
+    <!-- New Inquiry -->
+    <div class="kanban-column">
+
+        <h2>New Inquiry</h2>
+
+        <template for:each={newInquiryOpps} for:item="opp">
+
+            <div key={opp.Id} class="kanban-card">
+
+                <p><strong>{opp.Name}</strong></p>
+                <p>₹ {opp.Amount}</p>
+                <p>{opp.Owner.Name}</p>
+
+            </div>
+
+        </template>
+
+    </div>
+
+    <!-- Discovery -->
+    <div class="kanban-column">
+
+        <h2>Discovery Call</h2>
+
+        <template for:each={discoveryOpps} for:item="opp">
+
+            <div key={opp.Id} class="kanban-card">
+
+                <p><strong>{opp.Name}</strong></p>
+                <p>₹ {opp.Amount}</p>
+                <p>{opp.Owner.Name}</p>
+
+            </div>
+
+        </template>
+
+    </div>
+
+    <!-- Proposal -->
+    <div class="kanban-column">
+
+        <h2>Proposal Sent</h2>
+
+        <template for:each={proposalOpps} for:item="opp">
+
+            <div key={opp.Id} class="kanban-card">
+
+                <p><strong>{opp.Name}</strong></p>
+                <p>₹ {opp.Amount}</p>
+                <p>{opp.Owner.Name}</p>
+
+            </div>
+
+        </template>
+
+    </div>
+
+    <!-- Negotiation -->
+    <div class="kanban-column">
+
+        <h2>Negotiation</h2>
+
+        <template for:each={negotiationOpps} for:item="opp">
+
+            <div key={opp.Id} class="kanban-card">
+
+                <p><strong>{opp.Name}</strong></p>
+                <p>₹ {opp.Amount}</p>
+                <p>{opp.Owner.Name}</p>
+
+            </div>
+
+        </template>
+
+    </div>
+
+</div>
+
+<div class="table-section">
+
+    <h2>AI Deal Risk Analysis</h2>
+
+    <table>
+
+        <thead>
+            <tr>
+                <th>Opportunity</th>
+                <th>Amount</th>
+                <th>Stage</th>
+                <th>Risk Level</th>
+            </tr>
+        </thead>
+
+        <tbody>
+
+            <template
+                for:each={riskAnalysis}
+                for:item="risk">
+
+                <tr key={risk.opportunityName}>
+
+                    <td>{risk.opportunityName}</td>
+                    <td>₹ {risk.amount}</td>
+                    <td>{risk.stage}</td>
+                    <td>{risk.riskLevel}</td>
+
+                </tr>
+
+            </template>
+
+        </tbody>
+
+    </table>
+
+</div>
+
+    </lightning-card>
+    
+</template>

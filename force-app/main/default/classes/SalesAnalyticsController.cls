@@ -30,12 +30,11 @@ public with sharing class SalesAnalyticsController {
              FROM Lead
              WHERE Rating = 'Hot'];
 
-             List<AggregateResult> productStats =
-[
-    SELECT Product_Name__c,
+             List<AggregateResult> productStats = [
+    SELECT Product__c,
            COUNT(Id) total
     FROM Product_Interest__c
-    GROUP BY Product_Name__c
+    GROUP BY Product__c
 ];
 
         analytics.put('totalOpportunities', totalOpportunities);
